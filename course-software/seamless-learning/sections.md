@@ -13,6 +13,9 @@ The sections tool (formerly the CS 61A sections tool) lets course staff manage l
 
 One Sections site serves every bCourses course. Beginning in Spring 2027, courses no longer run their own instance under their own domain (such as sections.cs61a.org) or set up authentication.
 
+{: .important }
+This guide is mostly for course **admins**: instructors and Lead TAs. Each part says who can do it. If you're a TA who isn't an admin, the parts for you are [taking attendance](#taking-attendance), [enrolling individual students](#enrolling-individual-students) in your sections, [customizing your sections](#customizing-the-sections-you-teach), and [claiming or giving up a section](#claiming-or-giving-up-a-section).
+
 ## Contents
 {: .no_toc }
 
@@ -21,7 +24,7 @@ One Sections site serves every bCourses course. Beginning in Spring 2027, course
 
 ## Setting up Sections for your course
 
-A TA or instructor in the bCourses course sets Sections up once per course:
+**Who can do this:** any staff member (a TA or instructor on the bCourses roster). It only needs doing once per course.
 
 1. Go to the Sections site, click **Login**, and sign in with bCourses. The first time, bCourses asks you to authorize Sections; click **Authorize**.
 2. Click **Import courses from Canvas**. This lists the bCourses courses where you're a TA or instructor that don't have Sections set up yet.
@@ -45,21 +48,23 @@ At the start of a semester, the usual order is:
 Each person's role in a course comes from their bCourses enrollment:
 
 - **Admins** are instructors and Lead TAs. They can change everything in the course.
-- **Staff** are instructors and all TAs. They can view every section in the course, but can only change the sections they teach.
+- **Staff** are instructors and all TAs. They can view every section in the course, but can only make changes to the sections they teach.
 - **Students** can join sections, if your settings let them, and see their attendance.
 - Anyone else, including observers, can't open the course in Sections.
 
-Roles are read from bCourses when someone logs in. Someone who is added to the bCourses course, or given a new role, while logged in needs to log out of Sections and log in again.
+Roles are read from bCourses when someone logs in. Someone who is added to the bCourses roster, or given a new role, while logged in needs to log out of Sections and log in again.
 
-### Who can change a section
+### Who can make changes to a section
 
-Only a section's staff member and the course's admins can change its roster and attendance. Other staff can open the section and see both, but don't see the buttons to change them.
+Only a section's staff member and the course's admins can make changes to its roster and attendance. Other staff can open the section and see both, but don't see the buttons to change them.
 
 To let another TA take attendance for a section, for example when they're covering it, an admin can [change the section's staff member](#changing-a-sections-staff-member) and change it back afterwards. An admin can also take attendance for them.
 
 ## Configuring your course settings
 
-Admins change these on the **Admin** page, linked in the navbar.
+**Who can do this:** admins.
+
+These are on the **Admin** page, linked in the navbar.
 
 In the **General** tab:
 
@@ -83,6 +88,8 @@ If you turn this on for a type of section, a student whom staff remove from one 
 
 ## Syncing students with bCourses
 
+**Who can do this:** admins.
+
 1. Open your course in Sections and click on the **Admin** page in the navbar.
 2. In the **Roster Management** tab, click **Sync bCourses Students**.
 3. Sections checks your bCourses roster, which may take a minute, then lists the changes it will make. Click **Sync** to make them.
@@ -98,15 +105,22 @@ Sections also lists anything it can't do:
 
 - **Students without an email**: bCourses didn't share their email, usually because they haven't accepted their bCourses invitation yet. Sync again once they have.
 - **Students not added**: their email already belongs to someone in Sections with a different bCourses account. Contact the Sections maintainers about these.
-- **Emails not updated**: a student's new email already belongs to someone else in Sections. Each one says what to do, which may be to [merge the two](#merging-a-student-who-is-in-sections-twice).
+- **Emails not updated**: a student's new email already belongs to someone else in Sections. The message for each student tells you which of these to do:
+  - [Merge the two](#merging-a-student-who-is-in-sections-twice), then sync again. This is when no one has logged in with the new email, so both are the same student.
+  - Contact the Sections maintainers. This is when the new email belongs to a different bCourses account.
+  - Nothing. This is when the new email is only in another course. It's updated the next time the student logs in to Sections.
 
-It's safe to sync as often as you like, for example to drop students who have dropped your course from their sections. Students who join the course in bCourses later are added the next time anyone syncs, or when they log in to Sections themselves.
+It's safe to sync as often as you like, for example to drop students who have dropped your course from their sections. Students who are added to the bCourses roster later are added to Sections the next time anyone syncs, or when they log in to Sections themselves.
 
 ### Merging a student who is in Sections twice
+
+**Who can do this:** admins.
 
 A student whose email changed can end up in Sections twice: once under an email that no one has logged in with (from a spreadsheet, or added by staff), and once under the email they logged in with. In the **Roster Management** tab, click **Merge Students** and enter both emails. This moves the first email's sections and attendance in your course to the second.
 
 ## Creating sections
+
+**Who can do this:** admins.
 
 1. Make a Google Sheet with a tab named **Sections**, in the format of the [sample spreadsheet](https://docs.google.com/spreadsheets/d/1gn4kZtjyctjJDQxQUzE4uPZ0InMA88AgbXhD-Dmyt7U/edit?usp=sharing). Each row is a section.
     - Keep the sample's column names: Email, Name, Capacity, Tags, Can Self Enroll, Location, Day, Start, End and Type. Email and Name are the section's staff member.
@@ -139,6 +153,8 @@ This [example program](https://drive.google.com/file/d/1KcqD3jhjexkPvocGY-O4XPIh
 
 ### Mass-enrolling students
 
+**Who can do this:** admins.
+
 Your sections have to exist already, since this doesn't create them.
 
 1. [Sync with bCourses](#syncing-students-with-bcourses) first.
@@ -161,18 +177,24 @@ An email in the sheet that isn't one of your course's students in Sections, such
 
 ### Enrolling individual students
 
+**Who can do this:** any staff member for the sections they teach, and admins for any section.
+
 1. Open your course in Sections, and go to the **Lab**, **Discussion**, or **Tutoring** page using the navbar.
 2. Open the section: click **View Details** on your own section, or the title of any section in the list.
 3. Click on the **Roster** tab.
 4. Click **Add Students** and enter the students' emails, separated by commas.
 
-You can do this for the sections you teach, and admins can do it for any section. The **Roster** tab also has a **Remove** button for each student, and **Copy Roster**, which copies all of the section's student emails.
+The **Roster** tab also has a **Remove** button for each student, and **Copy Roster**, which copies all of the section's student emails.
 
 ### Removing students from several sections
 
-In the **Roster Management** tab, admins can click **Remove Students from Tutoring** or **Remove Students from All Sections** and enter students' emails. **Copy Students To Drop (Tutoring)** copies the emails of students with at least one unexcused absence or three excused absences in their tutoring sections, for courses that have such a policy.
+**Who can do this:** admins.
+
+In the **Roster Management** tab, click **Remove Students from Tutoring** or **Remove Students from All Sections** and enter students' emails. **Copy Students To Drop (Tutoring)** copies the emails of students with at least one unexcused absence or three excused absences in their tutoring sections, for courses that have such a policy.
 
 ## Taking attendance
+
+**Who can do this:** any staff member for the sections they teach, and admins for any section.
 
 1. Open your section with **View Details**. It opens on the attendance tab.
 2. Click **Start Session** on the session's card.
@@ -184,9 +206,13 @@ Click a student's name to see all of their attendance in your course. Students s
 
 ## Finding a student
 
+**Who can do this:** admins.
+
 To see which sections a student is in, go to the **Roster Management** tab of the **Admin** page and search for part of their name or email under **Find a student by name or email**. Each result lists the student's sections in your course, or "Floating" for a lab or discussion they aren't in. Click a section to open it, or the student's name to see their attendance.
 
 ## Exporting rosters and attendance
+
+**Who can do this:** admins.
 
 The export buttons are on the **Roster Management** tab of the **Admin** page:
 
@@ -201,7 +227,7 @@ A spreadsheet cell that starts with `=`, `+`, `-` or `@` could run as a formula 
 
 ### Updating a section's settings
 
-Only admins see a section's **Settings** tab.
+**Who can do this:** admins. Other staff don't see a section's **Settings** tab.
 
 1. Go to the **Lab**, **Discussion**, or **Tutoring** page using the navbar, and click on the section's title.
 2. Click on the **Settings** tab.
@@ -219,24 +245,36 @@ You can also change many sections' capacities, tags or staff at once by [reimpor
 
 ### Changing a section's staff member
 
+**Who can do this:** admins.
+
 To reassign a section, for example to swap two TAs, pick the new staff member from the **Staff Member** dropdown in the section's [Settings tab](#updating-a-sections-settings), or pick **Unassigned**. The section's students stay enrolled.
 
-The dropdown lists the TAs and instructors in your bCourses course who have logged in to Sections, and anyone listed as a section's staff member in an imported sheet who hasn't logged in yet. If someone is missing, ask them to log in to Sections, or log out and in again yourself.
+The dropdown lists the TAs and instructors on your bCourses roster who have logged in to Sections, and anyone listed as a section's staff member in an imported sheet who hasn't logged in yet. If someone is missing, ask them to log in to Sections, or log out and in again yourself.
 
-Staff can also **Claim** an unassigned section, or give up their own, if those settings are on for that type of section.
+### Claiming or giving up a section
+
+**Who can do this:** any staff member, unless an admin has [turned it off](#configuring-your-course-settings) for that type of section.
+
+On the **Lab**, **Discussion**, or **Tutoring** page, click **Claim** on a section with no staff member to make it yours, or **Unassign** on your own to give it up. If your course allows it, you can also click **Unassign** on another staff member's section.
 
 ### Deleting a section
 
-An admin can delete a section once no students are enrolled in it: open the section, go to the **Roster** tab, and click **Delete Section**.
+**Who can do this:** admins.
+
+You can delete a section once no students are enrolled in it: open the section, go to the **Roster** tab, and click **Delete Section**.
 
 ### Starting over
+
+**Who can do this:** admins.
 
 **Reset Sections Tool**, in the **Roster Management** tab, deletes all of your course's sections, with their sessions and attendance.
 
 {: .warning }
 This can't be undone. You don't need to do it at the end of a semester, since the next semester's bCourses course starts empty.
 
-## Section customization by staff members
+## Customizing the sections you teach
+
+**Who can do this:** any staff member, for the sections they teach.
 
 The sections you teach are at the top of the **Lab**, **Discussion**, or **Tutoring** page. There you can set:
 
@@ -246,11 +284,13 @@ The sections you teach are at the top of the **Lab**, **Discussion**, or **Tutor
 
 ## API access
 
+**Who can do this:** admins.
+
 Scripts can read and change your course's sections, for example to export attendance every week, with an API key.
 
 ### Creating an API key
 
-1. As an admin, open your course in Sections and click on the **Admin** page in the navbar.
+1. Open your course in Sections and click on the **Admin** page in the navbar.
 2. Click on the **API Keys** tab.
 3. Enter a name that says what the key is for, such as "Gradescope attendance sync", and click **Create key**.
 4. Copy the key and store it somewhere safe, such as a password manager. **It's only shown once.** If you lose it, create a new key and revoke the old one.

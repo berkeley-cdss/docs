@@ -34,7 +34,7 @@ TA in bCourses.
 
 ![Seating tool welcome page]({{ '/assets/images/seating/staff-welcome.png' | relative_url }})
 
-The app reads your courses when you sign in. If you were just added to a course in bCourses, log out
+The app reads your courses when you sign in. If you were just added to a course's bCourses roster, log out
 and sign in again to see it.
 
 ## Step 2: Set up your course
@@ -234,5 +234,5 @@ same page.
 
 Instead of a seat, a student may see a message that the exam isn't set up for seating yet, that they
 haven't been added as a student in the exam, or that they haven't been assigned a seat yet. If they've just
-joined the course in bCourses, ask them to log out and sign in again, and check that they're on the exam's
+been added to the bCourses roster, ask them to log out and sign in again, and check that they're on the exam's
 **Students** page.

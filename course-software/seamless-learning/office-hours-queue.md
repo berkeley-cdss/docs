@@ -21,7 +21,7 @@ One site serves every bCourses course, so courses don't need to run their own qu
 
 ## Setting up a queue for your course
 
-A TA or instructor in the bCourses course sets the queue up once per course:
+A TA or instructor on the bCourses roster sets the queue up once per course:
 
 1. Go to the queue's site, click **Login**, and sign in with bCourses. The first time, bCourses asks you to authorize the app; click **Authorize**.
 2. Click **Import courses from Canvas**. This lists the bCourses courses where you're a TA or instructor that don't have a queue yet.
@@ -44,7 +44,7 @@ Each person's role in a course comes from their bCourses enrollment:
 - **Admins** are instructors and Lead TAs. They can also create [API keys](#api-access) and take the course off the queue.
 - **Students** can ask for help and see their own tickets.
 
-Roles are read from bCourses when someone logs in. Someone who is added to the bCourses course, or given a new role, while logged in needs to log out of the queue and log in again.
+Roles are read from bCourses when someone logs in. Someone who is added to the bCourses roster, or given a new role, while logged in needs to log out of the queue and log in again.
 
 ## Opening and closing the queue
 
