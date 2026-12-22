@@ -11,7 +11,7 @@ The office hours queue (formerly the CS 61A OH queue) is where students ask for 
 
 - [GitHub repository](https://github.com/berkeley-cdss/oh-queue), including documentation for developers.
 
-One site serves every bCourses course, so courses don't need to run their own queue or set up authentication. If your course used one of the old per-course queues and you want to keep its data, [contact the maintainers]({% link about.md %}) **before** you set up your course, since they need to link the two.
+One site serves every bCourses course, so courses don't need to run their own queue or set up authentication.
 
 ## Contents
 {: .no_toc }
@@ -128,7 +128,10 @@ Staff can delete a group with the trash can on its card. A group also closes by 
 
 ## Seeing past tickets
 
-**Activity Log**, in the navbar, lists everyone who has used your course's queue. Search for a student or staff member, and click their name to see their tickets. **Ticket History** is your own.
+You only see tickets from the course you have open. A person's tickets in other courses, including past semesters of the same course, aren't shown.
+
+- **Activity Log**, in the navbar, lists everyone who has used this course's queue. Search for a student or staff member, and click their name to see their tickets in this course.
+- **Ticket History**, in the navbar, shows your own tickets in this course.
 
 ## API access
 
