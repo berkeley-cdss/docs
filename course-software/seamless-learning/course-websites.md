@@ -2,7 +2,7 @@
 layout: page
 title: Course Websites
 parent: Seamless Learning
-nav_order: 4
+nav_order: 5
 ---
 
 # Course Websites

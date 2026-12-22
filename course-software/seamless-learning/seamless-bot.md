@@ -2,7 +2,7 @@
 layout: page
 title: Seamless Bot
 parent: Seamless Learning
-nav_order: 6
+nav_order: 7
 ---
 
 # Seamless Bot
