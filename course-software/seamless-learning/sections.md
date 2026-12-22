@@ -16,6 +16,8 @@ One Sections site serves every bCourses course. Beginning in Spring 2027, course
 {: .important }
 This guide is mostly for course **admins**: instructors and Lead TAs. Each part says who can do it. If you're a TA who isn't an admin, the parts for you are [taking attendance](#taking-attendance), [enrolling individual students](#enrolling-individual-students) in your sections, [customizing your sections](#customizing-the-sections-you-teach), and [claiming or giving up a section](#claiming-or-giving-up-a-section).
 
+{::options toc_levels="2" /}
+
 ## Contents
 {: .no_toc }
 
