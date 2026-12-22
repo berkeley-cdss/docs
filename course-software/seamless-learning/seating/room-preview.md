@@ -2,7 +2,7 @@
 layout: page
 title: Room Preview
 parent: Seating
-nav_order: 1
+nav_order: 2
 ---
 
 # Room Preview
@@ -19,11 +19,42 @@ straight in: columns may be separated by commas or tabs: then click **Preview ro
 at hand? **Preview an example room**, at the top, previews rows A–B of Soda 306. Its rows stay in the paste box, so you
 can edit them and click **Preview room** again.
 
-The format is the one the room import already accepts: `row` and `seat` name the seat (`A` + `1` →
-`A1`), optional `x`/`y` move where it is drawn, a blank `row`/`seat` with a `count` describes movable
-seats, and every other column is a flag that is on when the cell says `TRUE`.
+The format is the same as [for importing a room](#room-sheet-format).
 
 ![Loading a room CSV]({{ '/assets/images/seating/preview-upload.png' | relative_url }})
+
+## Room sheet format
+
+Each row of a room sheet is a seat. The columns:
+
+- `row` and `seat` (required) name the seat: row `A` and seat `1` is seat `A1`.
+- `x` and `y` (optional) place the seat in the chart. Without them, seats are drawn one after another
+  in the order listed, and each new `row` starts a new line.
+- Every other column is an attribute, such as `lefty`, `aisle` or `AlternateSeating1`. `TRUE` means the
+  seat has it; anything else, including blank, means it doesn't.
+
+For example:
+
+| row | seat | x | lefty | AlternateSeating1 | count |
+| --- | --- | --- | --- | --- | --- |
+| A | 1 | | TRUE | TRUE | |
+| A | 2 | | | | |
+| A | 3 | | | TRUE | |
+| B | 1 | 0.5 | | | |
+| B | 2 | | | TRUE | |
+| | | | TRUE | | 4 |
+
+Row A is drawn left to right, and row B on the next line, shifted half a seat to the right. A1 is a
+left-handed seat. A1, A3 and B2 make up the `AlternateSeating1` layout. The last row adds four
+movable left-handed seats.
+
+These rows describe *fixed* seats, which have a name and a place in the seat map. A room can also have
+*movable* seats (loose chairs), which have neither but can still be assigned. For those, leave `row` and
+`seat` blank, put the number of such seats in a `count` column, and mark their attributes.
+
+If you map a new room, consider adding it to the
+[standard room sheet](https://docs.google.com/spreadsheets/d/16a1uZJl54A5_J2XpyzIBblH7LPlFCKc5Cx86CFTbZTA)
+so other courses can use it.
 
 ## Columns: attributes vs. layouts
 

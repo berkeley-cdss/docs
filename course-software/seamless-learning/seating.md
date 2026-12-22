@@ -11,13 +11,14 @@ The seating tool (formerly the CS 61A seating tool) assigns each student a speci
 into account preferences such as left-handed desks or a DSP room. Staff add rooms and students, assign seats,
 and email students where they sit. Students sign in to see their seats. Everyone signs in with bCourses.
 
-- [Room Preview]({% link course-software/seamless-learning/seating/room-preview.md %}): see a room sheet's seat map, and build a new layout.
+- [Room Preview]({% link course-software/seamless-learning/seating/room-preview.md %}): the room sheet format, and a tool to see a sheet's seat map and build a new layout.
+- [Managing Students]({% link course-software/seamless-learning/seating/managing-students.md %}): import students from a file, export them, and keep them in or out of
+  particular rooms.
 - [Standard room sheet](https://docs.google.com/spreadsheets/d/16a1uZJl54A5_J2XpyzIBblH7LPlFCKc5Cx86CFTbZTA/edit?usp=sharing):
   the rooms the app knows about (Berkeley sign-in required).
 - [GitHub repository](https://github.com/berkeley-cdss/seating), including documentation for developers.
 
-This page walks through setting up one exam from start to finish, then covers importing, exporting and room
-preferences in more detail.
+This page walks through setting up one exam from start to finish.
 
 ## Contents
 {: .no_toc }
@@ -79,7 +80,7 @@ Click **Add rooms**. There are four ways to add one:
 
 - **Import from the standard room sheet**: pick from the rooms staff have mapped over the years. This is the usual
   way.
-- **Import from a custom sheet**: a tab of your own Google Sheet, in the [room sheet format](#room-sheet-format).
+- **Import from a custom sheet**: a tab of your own Google Sheet, in the [room sheet format]({% link course-software/seamless-learning/seating/room-preview.md %}#room-sheet-format).
   **Preview** shows the room before you create it. Share the sheet with the address shown on the import
   page, as a Viewer: the sheet can stay private.
 - **Import from CSV upload**: the same format, as a file. To check a file first, open it in the
@@ -112,7 +113,7 @@ Each exam has its own rooms and students, even within one course. Not every stud
 Click the **Add/Update Students** icon (the person with a plus). The simplest way to start is
 **Import bCourses roster**, at the top of the page, which takes the course's students from bCourses: their names, emails and IDs.
 Leave the options as they are for a first import; they matter when you import again and the new data
-differs from what the app has (see [Import options](#import-options)).
+differs from what the app has (see [Import options]({% link course-software/seamless-learning/seating/managing-students.md %}#import-options)).
 
 A large class can take 10 to 20 seconds. Keep the page open until it returns you to the students list.
 
@@ -122,7 +123,7 @@ If some students can't be imported, for example because bCourses has no email fo
 them. Check that list, and add anyone who still needs to take the exam.
 
 You can also import students from a file, pasted rows or a Google Sheet, which can carry their
-preferences and seats too. See [Importing students from a file or sheet](#importing-students-from-a-file-or-sheet).
+preferences and seats too. See [Importing students from a file or sheet]({% link course-software/seamless-learning/seating/managing-students.md %}#importing-students-from-a-file-or-sheet).
 
 Use the search box to find students by name, email or student ID. Click the pencil on a student's row to
 edit them, or the **Delete Students** icon (the trash can) to remove students by email.
@@ -143,7 +144,7 @@ Enter their emails, one per line or separated by commas, or check **Edit All**. 
 - **New Wants** and **New Avoids**: attributes, separated by commas. For a student who should avoid
   right-handed and broken seats, enter `righty,broken` under **New Avoids**.
 - **New Room Wants** and **New Room Avoids**: the rooms a student must or must not be seated in, for an
-  exam held in more than one room. See [Room preferences](#room-preferences).
+  exam held in more than one room. See [Room preferences]({% link course-software/seamless-learning/seating/managing-students.md %}#room-preferences).
 
 ![Update profile for multiple students page]({{ '/assets/images/seating/staff-students-edit-all.png' | relative_url }})
 
@@ -156,8 +157,8 @@ also lets you change their email.
 ![Students page showing each student's wants and avoids]({{ '/assets/images/seating/staff-students-prefs.png' | relative_url }})
 
 To collect preferences from students, a Google Form with checkboxes works well. For a large class, put
-the answers in a sheet and [import it](#importing-students-from-a-file-or-sheet) rather than editing
-students one at a time: [export](#exporting-students) the students, add a column for each attribute, and
+the answers in a sheet and [import it]({% link course-software/seamless-learning/seating/managing-students.md %}#importing-students-from-a-file-or-sheet) rather than editing
+students one at a time: [export]({% link course-software/seamless-learning/seating/managing-students.md %}#exporting-students) the students, add a column for each attribute, and
 import the file again.
 
 {: .important }
@@ -218,10 +219,10 @@ Open a room from the **Rooms** menu to see its seat map. You can project it duri
 ![Seat map of Evans 10 with assigned seats]({{ '/assets/images/seating/staff-seat-map.png' | relative_url }})
 
 Each seat also has its own page, which highlights it in the room. This is the link students get in their
-email ({% raw %}`{{URL}}`{% endraw %}). The **public seat url** column of the [export](#exporting-students) has every
+email ({% raw %}`{{URL}}`{% endraw %}). The **public seat url** column of the [export]({% link course-software/seamless-learning/seating/managing-students.md %}#exporting-students) has every
 student's link.
 
-That's the whole process. The rest of this page covers what students see, and importing and exporting in more detail.
+That's the whole process. For more detail, see [Managing Students]({% link course-software/seamless-learning/seating/managing-students.md %}) and [Room Preview]({% link course-software/seamless-learning/seating/room-preview.md %}).
 
 ## What students see
 
@@ -235,117 +236,3 @@ Instead of a seat, a student may see a message that the exam isn't set up for se
 haven't been added as a student in the exam, or that they haven't been assigned a seat yet. If they've just
 joined the course in bCourses, ask them to log out and sign in again, and check that they're on the exam's
 **Students** page.
-
-## Importing students from a file or sheet
-
-On the **Add/Update Students** page, give one of:
-
-- a CSV, TSV or Excel (`.xlsx`) file (an Excel file's first sheet is used),
-- rows pasted straight from a spreadsheet, separated by commas or tabs, or
-- a Google Sheet's link and tab name. Share the sheet with the address shown on the page, as a Viewer:
-  it doesn't have to be public.
-
-Then click **Import**.
-
-The first row names the columns, in any order and in any case:
-
-- **Required:** `bcourses id`, `email` and `name`. The bCourses ID is the student's bCourses user ID. The
-  column may also be called `canvas id`, as older exports call it. The bCourses roster import and the [export](#exporting-students)
-  fill it in for you.
-- **Optional:** `student id`.
-- **Preferences:** one column per attribute, such as `lefty`. `true` means the student wants it,
-  `false` means they avoid it, and blank means no preference. A `room:<room id>` column does the same
-  for a room (see [Room preferences](#room-preferences)).
-- **Seats:** `seat id`, or `session name` and `seat name`, to import seats you have already assigned.
-
-The other columns of the [export](#exporting-students) (`emailed`, `room id`, `public seat url`) are
-reserved, so they can't be used as preference names.
-
-For example:
-
-| bcourses id | email | name | student id | lefty | front | room:23 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1234567 | `oski@berkeley.edu` | Oski Bear | 3030000001 | true | | |
-| 1234568 | `ada@berkeley.edu` | Ada Lovelace | 3030000002 | | false | |
-| 1234569 | `alan@berkeley.edu` | Alan Turing | 3030000003 | | | true |
-
-Oski wants a left-handed seat, Ada avoids the front, and Alan must sit in the exam's room with ID 23
-(see [Room preferences](#room-preferences)). Blank cells are no preference.
-
-## Import options
-
-When you import students who are already in the exam, the options decide what happens to their data.
-Students are matched by bCourses ID.
-
-| Option | Choices |
-| --- | --- |
-| **Unseat students whose seat no longer fits their updated preferences** | Checked (the default), a student whose new preferences rule out their seat loses it. Unchecked, they keep it. |
-| **Seats listed in the import** | Use the seat only if it fits the student's preferences (the default), always use it, or ignore it. Not used by the bCourses roster import, which has no seats. |
-| **Name, email and student ID of students already in this exam** | Merge: take the import's values, but keep the old value where the import is blank (the default). Replace: take the import's values, blanks included. Keep: don't change them. |
-| **Preferences of students already in this exam** | The same three choices as above. Merge is the default, because the bCourses roster has no preferences, so replacing would clear them all. |
-| **Students in the import but not yet in this exam** | Add them (the default), or skip them. |
-| **Students in this exam but not in the import** | Keep them (the default), or remove them and their seats. With the bCourses roster, removing drops students who have left the course in bCourses, along with anyone added another way who isn't in the roster. |
-
-## Room sheet format
-
-Each row of a room sheet is a seat. The columns:
-
-- `row` and `seat` (required) name the seat: row `A` and seat `1` is seat `A1`.
-- `x` and `y` (optional) place the seat in the chart. Without them, seats are drawn one after another
-  in the order listed, and each new `row` starts a new line.
-- Every other column is an attribute, such as `lefty`, `aisle` or `AlternateSeating1`. `TRUE` means the
-  seat has it; anything else, including blank, means it doesn't.
-
-For example:
-
-| row | seat | x | lefty | AlternateSeating1 | count |
-| --- | --- | --- | --- | --- | --- |
-| A | 1 | | TRUE | TRUE | |
-| A | 2 | | | | |
-| A | 3 | | | TRUE | |
-| B | 1 | 0.5 | | | |
-| B | 2 | | | TRUE | |
-| | | | TRUE | | 4 |
-
-Row A is drawn left to right, and row B on the next line, shifted half a seat to the right. A1 is a
-left-handed seat. A1, A3 and B2 make up the `AlternateSeating1` layout. The last row adds four
-movable left-handed seats.
-
-These rows describe *fixed* seats, which have a name and a place in the seat map. A room can also have
-*movable* seats (loose chairs), which have neither but can still be assigned. For those, leave `row` and
-`seat` blank, put the number of such seats in a `count` column, and mark their attributes.
-
-The [Room Preview]({% link course-software/seamless-learning/seating/room-preview.md %}) explains which columns are attributes and which are
-layouts, and shows a sheet's seat map before you import it.
-
-If you map a new room, consider adding it to the
-[standard room sheet](https://docs.google.com/spreadsheets/d/16a1uZJl54A5_J2XpyzIBblH7LPlFCKc5Cx86CFTbZTA)
-so other courses can use it.
-
-## Exporting students
-
-The **Export** icon (the download arrow) on the students page downloads the exam's students as a CSV
-file. Importing that file **into the same exam** brings back exactly what was exported: names,
-preferences and seats.
-
-The file has these columns, then one per preference:
-
-`name`, `email`, `student id`, `bcourses id`, `session name`, `seat name`, `emailed`, `room id`,
-`seat id`, `public seat url`
-
-`session name`, `seat name` and `public seat url` are there for you to read.
-
-## Room preferences
-
-For an exam in more than one room or session, you can keep some students in a particular room: for
-example, every student with DSP accommodations in the DSP room. Set the students' **New Room Wants** or
-**New Room Avoids** when [editing them](#step-6-set-student-preferences).
-
-![Update profile page with room preferences selected]({{ '/assets/images/seating/staff-students-room-prefs.png' | relative_url }})
-
-In an imported file, use a `room:<room id>` column instead. A room's ID is the number at the end of its
-address: the room at `.../exams/midterm_1/rooms/23/` has ID 23. To keep a student out of that room, add
-a `room:23` column and put `false` in their row.
-
-If you delete a room that students want, the students page offers to remove it from their preferences: a
-student who only wants deleted rooms can't be seated.
