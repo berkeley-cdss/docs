@@ -33,6 +33,9 @@ aux_links:
   Edit this site on GitHub:
     - 'https://github.com/berkeley-cdss/docs'
 
+# Set to true to remove the button (top left on wide screens) that lets readers hide the sidebar.
+hide_sidebar_toggle: false
+
 berkeley_theme_options:
   show_logo_in_sidebar: true
 
